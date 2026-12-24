@@ -18,7 +18,18 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Shivam Weds Anamika: 10 March 2027">
+  <meta name="description" content="Join us on 10 March 2027 in Dehri on Sone to celebrate the wedding of Shivam and Anamika.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shivam &amp; Anamika — Wedding Invitation">
+  <meta property="og:description" content="Join us on 10 March 2027 in Dehri on Sone to celebrate the wedding of Shivam and Anamika.">
+  <meta property="og:url" content="https://anamika-shivam.github.io/mangal/">
+  <meta property="og:image" content="https://anamika-shivam.github.io/mangal/invite-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shivam &amp; Anamika — Wedding Invitation">
+  <meta name="twitter:description" content="Join us on 10 March 2027 in Dehri on Sone to celebrate the wedding of Shivam and Anamika.">
+  <meta name="twitter:image" content="https://anamika-shivam.github.io/mangal/invite-og.png">
 
   <!--
     Uncomment the tag below to lay the app out underneath the parts of the
@@ -34,6 +45,7 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Shivam Weds Anamika">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
@@ -41,16 +53,21 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>Shivam Weds Anamika</title>
-  <meta name="theme-color" content="#12352A">
+  <title>Shivam &amp; Anamika — Wedding Invitation</title>
+  <meta name="theme-color" content="#571925">
   <style>
-    html, body { margin: 0; background: #12352A; }
-    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #2E6A52, #12352A 75%); color: #E2C77F; font-family: Georgia, serif; transition: opacity .5s; }
+    html, body { margin: 0; background: #2A0F16; }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #7E2233, #2A0F16 75%); color: #E0C98C; font-family: Georgia, serif; transition: opacity .5s; }
     #splash img { width: 150px; height: 150px; border-radius: 32px; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
     #splash h1 { font-weight: 400; letter-spacing: 3px; margin: 22px 0 4px; font-size: 22px; padding: 0 16px; text-align: center; }
     #splash p { margin: 0; opacity: .8; letter-spacing: 2px; font-size: 13px; }
   </style>
   <link rel="manifest" href="manifest.json">
+  <script>
+    if (location.hash.indexOf('#/invite') === 0) {
+      document.write('<style>html,body{background:#FAF6ED}#splash{background:#FAF6ED;color:#8E2435}#splash img{display:none}</style>');
+    }
+  </script>
 </head>
 <body>
   <div id="splash"><img src="icons/Icon-192.png" alt=""><h1>SHIVAM WEDS ANAMIKA</h1><p>10 MARCH 2027</p></div>
@@ -69,6 +86,36 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    (function () {
+      var deferred = null, listeners = [];
+      function fire() { listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        fire();
+      });
+      window.addEventListener('appinstalled', function () { deferred = null; fire(); });
+      window.mangalInstall = {
+        canPrompt: function () { return !!deferred; },
+        prompt: function () {
+          if (!deferred) return Promise.resolve('unavailable');
+          var d = deferred;
+          deferred = null;
+          d.prompt();
+          return d.userChoice.then(function (c) { fire(); return c.outcome; }, function () { fire(); return 'dismissed'; });
+        },
+        isStandalone: function () {
+          return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        },
+        isIOS: function () {
+          var ua = navigator.userAgent || '';
+          return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        },
+        onChange: function (f) { listeners.push(f); }
+      };
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
